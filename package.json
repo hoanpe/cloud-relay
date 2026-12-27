@@ -1,0 +1,16 @@
+{
+  "name": "may-relay-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@pixiv/three-vrm": "3.7.0",
+    "@resvg/resvg-js": "2.6.2",
+    "esbuild": "0.25.12",
+    "fflate": "0.8.4",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "playwright-core": "1.66.1",
+    "pngjs": "7.0.0",
+    "three": "0.188.0"
+  }
+}

@@ -1,0 +1,65 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'dev.mayrelay'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'dev.mayrelay'
+        minSdk 30
+        targetSdk 36
+        testInstrumentationRunner 'dev.mayrelay.model.DeviceTest'
+        versionCode 1
+        versionName '0.1.0'
+        ndk {
+            def requestedAbis = (project.findProperty('mayAbis') ?: 'arm64-v8a,armeabi-v7a,x86_64,x86').split(',')
+            abiFilters.addAll(requestedAbis as List)
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    packaging { jniLibs { useLegacyPackaging = false } }
+    androidResources { noCompress 'task', 'vrm', 'vstage' }
+    lint { abortOnError true }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+}
+apply from: 'offline-tracking.gradle'
+android.sourceSets.main.assets.srcDir('../../assets/samples')
+
+// Include the exact repository licenses. Avoid fetching mutable legal text during a build.
+def noticeRoot=layout.buildDirectory.dir('generated/assets/attributions')
+def notices=tasks.register('prepareNotices',Sync) {
+    into noticeRoot
+    into('notices') {
+        from('../../licenses') {
+            include '*.txt', '*.md'
+            exclude 'go.txt', 'go-patents.txt', 'gradle-*.txt'
+        }
+        from('../../LICENSE')
+        from('../../THIRD_PARTY_NOTICES.md')
+    }
+    doLast {
+        for (def item in ['LICENSE','THIRD_PARTY_NOTICES.md','webrtc-notices.md','apache-2.0.txt']) {
+            if (!new File(destinationDir,"notices/${item}").isFile()) throw new GradleException("Missing notice ${item}")
+        }
+    }
+}
+android.sourceSets.main.assets.srcDir(noticeRoot)
+tasks.named('preBuild').configure { dependsOn(notices) }
+
+// Bundle the offline FBX converter from the locked npm dependencies.
+def converter=layout.buildDirectory.dir('generated/assets/converter')
+tasks.register('bundleFbx',Exec) {
+    workingDir '../..'
+    inputs.files('../../tools/bundle-fbx.mjs','../../tools/fbx-import.js','../../package-lock.json')
+    outputs.dir(converter)
+    commandLine 'node','tools/bundle-fbx.mjs',
+            "${converter.get().asFile}/fbx.js"
+}
+android.sourceSets.main.assets.srcDir(converter)
+tasks.named('preBuild').configure { dependsOn('bundleFbx') }

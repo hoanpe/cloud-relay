@@ -1,0 +1,110 @@
+// Apache-2.0 MediaPipe adaptation. Keep its bundled TasksStatsDummyLogger,
+// remove the proto/remote loggers and the original factory. The local factory
+// lives in src/main/java. No DataTransport service or runtime is packaged.
+import java.security.MessageDigest
+import java.util.zip.ZipFile
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+import java.util.zip.ZipInputStream
+
+def pins = new groovy.json.JsonSlurper().parse(rootProject.file('../tools/pins.json'))
+def checkBytes = { byte[] bytes, String expected ->
+    def digest = MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString()
+    if (digest != expected) throw new GradleException("Unexpected dependency digest: ${digest}")
+}
+def core = configurations.create('originalMediaPipe') { transitive = false }
+def rtc = configurations.create('originalWebRtc') { transitive = false }
+dependencies {
+    originalWebRtc "io.github.webrtc-sdk:android:${pins.rtc}@aar"
+    originalMediaPipe "com.google.mediapipe:tasks-core:${pins.mediaPipe}@aar"
+    implementation("com.google.mediapipe:tasks-vision:${pins.mediaPipe}") {
+        exclude group:'com.google.mediapipe', module:'tasks-core'
+    }
+    implementation 'com.google.flogger:flogger:0.6'
+    implementation 'com.google.flogger:flogger-system-backend:0.6'
+    implementation 'com.google.protobuf:protobuf-javalite:4.26.1'
+}
+
+// Repackage the two pinned artifacts without remote metrics or screen capture.
+// Preserve the remaining classes, JNI binaries, manifest, resources and notices.
+def filterAar = { String taskName, inputAar, String label, String digest, String prefix, List omit ->
+    def outputFile = layout.buildDirectory.file("offline/${label}.aar")
+    def prepare = tasks.register(taskName) {
+        inputs.files(inputAar)
+        inputs.property('expectedHash', digest)
+        inputs.property('omit', omit)
+        outputs.file(outputFile)
+        doLast {
+            File source=inputAar.singleFile
+            checkBytes(source.bytes,digest)
+            File target=outputFile.get().asFile
+            target.parentFile.mkdirs()
+            def removed=[]
+            new ZipFile(source).withCloseable { original ->
+                new ZipOutputStream(target.newOutputStream()).withCloseable { out ->
+                    original.entries().each { e ->
+                        def copy = new ZipEntry(e.name); copy.time=0
+                        out.putNextEntry(copy)
+                        original.getInputStream(e).withCloseable { input ->
+                            if (e.name=='classes.jar') {
+                                def buffer = new ByteArrayOutputStream()
+                                new ZipOutputStream(buffer).withCloseable { jar ->
+                                    new ZipInputStream(input).withCloseable { inp ->
+                                        for (def entry=inp.nextEntry;entry!=null;entry=inp.nextEntry) {
+                                            def name=entry.name.tokenize('/').last()
+                                            if (entry.name == prefix+name && omit.contains(name)) {
+                                                removed.add(name)
+                                                continue
+                                            }
+                                            def next=new ZipEntry(entry.name); next.time=0
+                                            jar.putNextEntry(next)
+                                            inp.transferTo(jar)
+                                            jar.closeEntry()
+                                        }
+                                    }
+                                }
+                                out.write(buffer.toByteArray())
+                            } else input.transferTo(out)
+                        }
+                        out.closeEntry()
+                    }
+                }
+            }
+                if (removed.toSet()!=omit.toSet() || removed.size()!=omit.size())
+                throw new GradleException("Review ${label} class list before building")
+        }
+    }
+    dependencies { implementation files(outputFile).builtBy(prepare) }
+    return prepare
+}
+def patchCore = filterAar('prepareOfflineCore',core,'tasks-core-local',pins.sha256['tasks-core'],
+    'com/google/mediapipe/tasks/core/logging/',
+    ['TasksStatsLoggerFactory.class','TasksStatsProtoLogger.class','RemoteLoggingClient.class','LoggingClient.class'])
+def patchRtc = filterAar('prepareVideoOnlyRtc',rtc,'webrtc-video',pins.sha256.rtc,'org/webrtc/',
+    ['ScreenCapturerAndroid.class','ScreenCapturerAndroid$1.class'])
+
+def modelRoot=layout.buildDirectory.dir('generated/assets/localFace')
+def fetchLandmarker=tasks.register('prepareLandmarker') {
+    def model=modelRoot.map {it.file('face_landmarker.task')}
+    inputs.property('sha',pins.sha256.landmarker)
+    outputs.file(model)
+    doLast {
+        def file=model.get().asFile
+        file.parentFile.mkdirs()
+        def cached = new File(gradle.gradleUserHomeDir,"may-relay/${pins.sha256.landmarker}.task")
+        if (!cached.exists()) {
+            if (gradle.startParameter.offline) throw new GradleException('First build needs the pinned Face Landmarker bundle')
+            def connection=new URI(pins.landmarker).toURL().openConnection()
+            connection.connectTimeout=30000
+            connection.readTimeout=90000
+            byte[] data=connection.inputStream.withCloseable {it.readNBytes(5000000)}
+            checkBytes(data,pins.sha256.landmarker)
+            cached.parentFile.mkdirs()
+            cached.bytes=data
+        }
+        checkBytes(cached.bytes,pins.sha256.landmarker)
+        file.bytes=cached.bytes
+    }
+}
+android.sourceSets.main.assets.srcDir(modelRoot)
+tasks.named('preBuild').configure { dependsOn(patchCore,patchRtc,fetchLandmarker) }

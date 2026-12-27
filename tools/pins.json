@@ -1,0 +1,22 @@
+{
+  "jdk": "17.0.21.1+2",
+  "gradle": "8.13",
+  "agp": "8.13.2",
+  "compileSdk": 36,
+  "targetSdk": 36,
+  "minSdk": 30,
+  "buildTools": "36.0.0",
+  "go": "1.26.12",
+  "node": "26.15.0",
+  "rtc": "150.7871.10",
+  "mediaPipe": "0.10.35",
+  "landmarker": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+  "sha256": {
+    "gradle": "20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78",
+    "goWindowsAmd64": "9c7ccefaccc9865cc5493fb02f6eddc053d45acbc6e86f30ab6c400613d7fcf4",
+    "rtc": "a7fce0bd117e52e7dcf5f89a8a706ff4b7c03fb54f496fb404a03f87b215e343",
+    "tasks-vision": "e2f0e0b63dea220d0424802fbbd4050dfb3b19c616b969c48f12d6c49cf94cde",
+    "tasks-core": "4edf2f33c840d682c751b3ca951b1ae0465373734776d7fb37dcef936de28ad0",
+    "landmarker": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "hair-female",
+    "title": "HairSample_Female",
+    "source": "https://shapeweld.com/free-vrm-models/vroid-hair-sample-female",
+    "originalSha256": "d9ef39f04e54b3684d31a8db47efe4c2537b80f1bc15dedce3ae3d1d2acebda2",
+    "sha256": "2fb36bd18c783cc0c36d214a89b761ade025816fbf413d020f923877be596368",
+    "thumbnailOffset": 15330336,
+    "thumbnailSize": 2624592
+  },
+  {
+    "id": "hair-male",
+    "title": "HairSample_Male",
+    "source": "https://shapeweld.com/free-vrm-models/vroid-hair-sample-male",
+    "originalSha256": "4af2194f90ba846f3b13c00b50b14262419062d2171d17de922bcce2f89979c7",
+    "sha256": "ae0216a225f447a5df3db58cda244453dcc5064b00243c82392642c292f94f4b",
+    "thumbnailOffset": 16281316,
+    "thumbnailSize": 2666527
+  }
+]

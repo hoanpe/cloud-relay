@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud Relay · Receiver</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/panel.js"></script>
+</head>
+<body class="control">
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></symbol>
+<symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-7l-3 3M3 3v5h5"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4m-4 0h8"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><path d="M1 13h5l4-10 4 18 4-10 2 2h3"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><path d="M12 2v9m-5-6a9 9 0 1 0 10 0"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5c0 5 5 9 9 11 4-2 9-6 9-11V6zM8 12l3 3 5-6"/></symbol>
+</svg>
+<header><div class="brand"><img src="/mark.svg" width="40" alt=""> Cloud Relay<span class="version">0.1.0</span></div>
+<nav><button id="lang">EN</button><button class="quit" id="quit"><svg><use href="#off"/></svg><span data-t="quit"></span></button></nav></header>
+<main>
+<div class="headline"><div><p class="eyebrow">WINDOWS RECEIVER</p><h1 data-t="title"></h1></div>
+<div class="badge" id="badge" role="status"><i></i><span id="state">…</span></div></div>
+<div id="warning" role="alert" hidden></div>
+<div class="columns">
+<section class="pair">
+<div class="heading"><div class="icon"><svg><use href="#link"/></svg></div><h2 id="pairHeading"></h2></div>
+<div id="open">
+<p data-t="instructions"></p>
+<div class="target"><span data-t="ip"></span><b id="ip" class="mono">—</b></div>
+<div class="codeBox">
+<div class="line"><label data-t="pin"></label><span class="mono" id="time">—</span></div>
+<div class="line"><output class="mono" id="pin">—</output><button class="refresh" id="refresh"><svg><use href="#rotate"/></svg></button></div>
+</div>
+</div>
+<div id="pending" hidden>
+<h3 id="device"></h3><p class="mono" id="peer"></p>
+<div id="approval">
+<p data-t="verify"></p><div class="verify mono" id="check">—</div>
+</div>
+<p id="activeMsg"></p>
+<div class="actions"><button class="primary" id="approve" data-t="accept"></button><button id="end"></button></div>
+</div>
+<div class="privacy"><svg><use href="#shield"/></svg><span data-t="lan"></span></div>
+</section>
+<section class="setup">
+<div class="heading"><div class="icon"><svg><use href="#screen"/></svg></div><h2 data-t="obs"></h2></div>
+<p data-t="paste"></p>
+<div class="source"><code id="url"></code><button id="copy"><svg><use href="#duplicate"/></svg><span data-t="copy"></span></button></div>
+<ol><li data-t="size"></li><li data-t="chroma"></li><li data-t="mic"></li></ol>
+<a class="button" id="preview" href="/monitor" target="_blank" rel="noopener"><svg><use href="#play"/></svg><span data-t="preview"></span></a>
+</section>
+</div>
+<section class="telemetry"><div class="line"><div class="heading"><svg><use href="#pulse"/></svg><h2 data-t="stats"></h2></div><small id="consumer">—</small></div>
+<div id="grid">
+<div><label data-t="resolution"></label><b id="resolution">—</b></div>
+<div><label>FPS</label><b id="fps">—</b></div>
+<div><label data-t="bitrate"></label><b id="kbps">—</b></div>
+<div><label data-t="rtt"></label><b id="rtt">—</b></div>
+<div><label data-t="drops"></label><b id="dropped">—</b></div>
+<div><label>Codec</label><b id="codec">—</b></div>
+</div>
+<details><summary data-t="details"></summary><p id="raw"></p><p data-t="caveat"></p></details>
+</section>
+</main></body></html>

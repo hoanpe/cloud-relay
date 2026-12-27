@@ -1,0 +1,114 @@
+{
+  "XNNPACK.txt": {
+    "source": "https://raw.githubusercontent.com/google/XNNPACK/68167d1fefa50296f0588ec280f48c58357ca898/LICENSE",
+    "sha256LF": "63f519e15726f4c4f830bd958f694c84fecb4e0a4cacc527d2696bb71ef95ada"
+  },
+  "animal-sniffer.txt": {
+    "source": "https://raw.githubusercontent.com/mojohaus/animal-sniffer/animal-sniffer-parent-1.17/animal-sniffer-annotations/src/main/java/org/codehaus/mojo/animal_sniffer/IgnoreJRERequirement.java",
+    "sha256LF": "32d66e2183bf8e7435b702284b960a4803f1df6eb138a02b3fb81f6c6a5e1351"
+  },
+  "apache-2.0.txt": {
+    "source": "https://raw.githubusercontent.com/google-ai-edge/mediapipe/v0.10.35/LICENSE",
+    "sha256LF": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8"
+  },
+  "checker-qual.txt": {
+    "source": "https://raw.githubusercontent.com/typetools/checker-framework/checker-framework-2.5.3/LICENSE.txt",
+    "sha256LF": "acaa2b62114b7b38f5f8c480d0fe5ef0b9b6275dad90c371421b4ff0eea4d8c7"
+  },
+  "cpuinfo.txt": {
+    "source": "https://raw.githubusercontent.com/pytorch/cpuinfo/8a9210069b5a37dd89ed118a783945502a30a4ae/LICENSE",
+    "sha256LF": "8e7e60636c3aa0cb03571a1a841ce5697f9551ff92b3c426c2561613d15ade70"
+  },
+  "eigen-bsd.txt": {
+    "source": "https://raw.githubusercontent.com/libigl/eigen/master/COPYING.BSD",
+    "sha256LF": "51928dce36213c5333ba3172e847d735d4c6e9b7ff2722a326c49067155b82eb"
+  },
+  "eigen-minpack.txt": {
+    "source": "https://raw.githubusercontent.com/libigl/eigen/master/COPYING.MINPACK",
+    "sha256LF": "c87b7f8ee88f6195e91743820c00354833583aef091b72e2d4a49c8e28e798a0"
+  },
+  "eigen-mpl.txt": {
+    "source": "https://raw.githubusercontent.com/libigl/eigen/master/COPYING.MPL2",
+    "sha256LF": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+  },
+  "eigen-readme.txt": {
+    "source": "https://raw.githubusercontent.com/libigl/eigen/master/COPYING.README",
+    "sha256LF": "c83230b770f17ef1386ea1fd3681271dd98aa93646bdbfb5bff3a1b7050fff9d"
+  },
+  "flatbuffers.txt": {
+    "source": "https://raw.githubusercontent.com/google/flatbuffers/v25.12.19/LICENSE",
+    "sha256LF": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "glog.txt": {
+    "source": "https://raw.githubusercontent.com/google/glog/v0.6.0/COPYING",
+    "sha256LF": "0fc497129c5c69ff6f22da6933c7e4aaef082fde8437fd57680c2780100772a4"
+  },
+  "go-patents.txt": {
+    "source": "https://raw.githubusercontent.com/golang/go/go1.26.12/PATENTS",
+    "sha256LF": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+  },
+  "go.txt": {
+    "source": "https://raw.githubusercontent.com/golang/go/go1.26.12/LICENSE",
+    "sha256LF": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+  },
+  "gradle-license.txt": {
+    "source": "https://services.gradle.org/distributions/gradle-8.13-bin.zip#LICENSE",
+    "sha256LF": "9536d88ea948603d18e232a13f5958d67807cd80828036b082bff171d2cf0703"
+  },
+  "gradle-notice.txt": {
+    "source": "https://services.gradle.org/distributions/gradle-8.13-bin.zip#NOTICE",
+    "sha256LF": "c2de5fd9adc7ccc4e1382a0e1f38ec6e14f8ca6e28d3c20289fe80353b019aa1"
+  },
+  "kleidiai.txt": {
+    "source": "https://raw.githubusercontent.com/ARM-software/kleidiai/8ca226712975f24f13f71d04cda039a0ee9f9e2f/LICENSES/BSD-3-Clause.txt",
+    "sha256LF": "5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d"
+  },
+  "libpng.txt": {
+    "source": "https://raw.githubusercontent.com/pnggroup/libpng/v1.6.51/LICENSE",
+    "sha256LF": "16d9daaafbf63a31a5bdc91d4600972548fef5aaa1244202393288dbd079c49a"
+  },
+  "libtiff.txt": {
+    "source": "https://raw.githubusercontent.com/libsdl-org/libtiff/v4.7.1/LICENSE.md",
+    "sha256LF": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade"
+  },
+  "libwebp.txt": {
+    "source": "https://raw.githubusercontent.com/webmproject/libwebp/v1.6.0/COPYING",
+    "sha256LF": "e293d1dddc9785200b1f58a4f5293543cf8566d9e0b8a3c02fad955035b19f42"
+  },
+  "lite-fft.txt": {
+    "source": "https://raw.githubusercontent.com/tensorflow/tensorflow/fad6b3cf5a7d51a437bd01ee929853bc8554b618/third_party/fft2d/LICENSE",
+    "sha256LF": "64a68ebd98d10064bfd8f6c8dc4fa094747bd33af191f694183ce163cba5c9b5"
+  },
+  "lite-ruy.txt": {
+    "source": "https://raw.githubusercontent.com/google/ruy/master/LICENSE",
+    "sha256LF": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "opencv.txt": {
+    "source": "https://raw.githubusercontent.com/opencv/opencv/4.13.0/LICENSE",
+    "sha256LF": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "openjpeg.txt": {
+    "source": "https://raw.githubusercontent.com/uclouvain/openjpeg/v2.5.3/LICENSE",
+    "sha256LF": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6"
+  },
+  "protobuf.txt": {
+    "source": "https://raw.githubusercontent.com/protocolbuffers/protobuf/v26.1/LICENSE",
+    "sha256LF": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+  },
+  "pthreadpool.txt": {
+    "source": "https://raw.githubusercontent.com/google/pthreadpool/995229919303dd98c0f1b3b585b54527067ef893/LICENSE",
+    "sha256LF": "955604be43dc2c71940b5285e59ba60bd5132953ada8ca2292042817349d9399"
+  },
+  "tensorflow.txt": {
+    "source": "https://raw.githubusercontent.com/tensorflow/tensorflow/fad6b3cf5a7d51a437bd01ee929853bc8554b618/LICENSE",
+    "sha256LF": "14a7f854f6586eec9154c552ae5e873b8f1b9f0ea287c52eaf9cbe87f30901c0"
+  },
+  "webrtc-notices.md": {
+    "source": "https://raw.githubusercontent.com/webrtc-sdk/android/v150.7871.10/Licenses/WEBRTC.md",
+    "sha256LF": "12d12ab8329d1edbf4aa8b5d1f5fce684558e62edf2dcb3717a68bd2507ebf26"
+  },
+  "webrtc-sdk.txt": {
+    "source": "https://raw.githubusercontent.com/webrtc-sdk/android/v150.7871.10/LICENSE",
+    "sha256LF": "e6b282fe6c0fb353928923470457f31b44cbab203effd60c0cde4a5bb96c8aec"
+  }
+}

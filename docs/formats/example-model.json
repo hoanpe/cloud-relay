@@ -1,0 +1,247 @@
+{
+  "format": "mayrelay.sprite/1",
+  "name": "Sương",
+  "author": "Cloud Relay contributors",
+  "license": "MIT",
+  "size": [
+    1024,
+    1152
+  ],
+  "pivot": [
+    512,
+    690
+  ],
+  "layers": [
+    {
+      "file": "back.png",
+      "group": "backHair",
+      "rect": [
+        16,
+        32,
+        992,
+        1120
+      ],
+      "when": "always"
+    },
+    {
+      "file": "coat.png",
+      "group": "body",
+      "rect": [
+        36,
+        600,
+        952,
+        552
+      ],
+      "when": "always"
+    },
+    {
+      "file": "head.png",
+      "group": "head",
+      "rect": [
+        211,
+        100,
+        602,
+        645
+      ],
+      "when": "always"
+    },
+    {
+      "file": "blush.png",
+      "group": "face",
+      "rect": [
+        226,
+        505,
+        572,
+        117
+      ],
+      "when": "blush"
+    },
+    {
+      "file": "nose.png",
+      "group": "face",
+      "rect": [
+        480,
+        521,
+        210,
+        60
+      ],
+      "when": "always"
+    },
+    {
+      "file": "browL.png",
+      "group": "brow",
+      "rect": [
+        288,
+        322,
+        181,
+        88
+      ],
+      "when": "always"
+    },
+    {
+      "file": "whiteL.png",
+      "group": "eyeL",
+      "rect": [
+        280,
+        395,
+        188,
+        161
+      ],
+      "when": "openL"
+    },
+    {
+      "file": "irisL.png",
+      "group": "pupilL",
+      "rect": [
+        280,
+        395,
+        188,
+        161
+      ],
+      "when": "openL"
+    },
+    {
+      "file": "lashL.png",
+      "group": "eyeL",
+      "rect": [
+        280,
+        395,
+        188,
+        161
+      ],
+      "when": "openL"
+    },
+    {
+      "file": "closedL.png",
+      "group": "eyeL",
+      "rect": [
+        280,
+        395,
+        188,
+        161
+      ],
+      "when": "blinkL"
+    },
+    {
+      "file": "browR.png",
+      "group": "brow",
+      "rect": [
+        555,
+        322,
+        181,
+        88
+      ],
+      "when": "always"
+    },
+    {
+      "file": "whiteR.png",
+      "group": "eyeR",
+      "rect": [
+        556,
+        395,
+        188,
+        161
+      ],
+      "when": "openR"
+    },
+    {
+      "file": "irisR.png",
+      "group": "pupilR",
+      "rect": [
+        556,
+        395,
+        188,
+        161
+      ],
+      "when": "openR"
+    },
+    {
+      "file": "lashR.png",
+      "group": "eyeR",
+      "rect": [
+        556,
+        395,
+        188,
+        161
+      ],
+      "when": "openR"
+    },
+    {
+      "file": "closedR.png",
+      "group": "eyeR",
+      "rect": [
+        556,
+        395,
+        188,
+        161
+      ],
+      "when": "blinkR"
+    },
+    {
+      "file": "mouth.png",
+      "group": "mouth",
+      "rect": [
+        440,
+        576,
+        144,
+        104
+      ],
+      "when": "neutral"
+    },
+    {
+      "file": "grin.png",
+      "group": "mouth",
+      "rect": [
+        440,
+        576,
+        144,
+        104
+      ],
+      "when": "smile"
+    },
+    {
+      "file": "talk.png",
+      "group": "mouth",
+      "rect": [
+        440,
+        576,
+        144,
+        104
+      ],
+      "when": "talk"
+    },
+    {
+      "file": "fringe.png",
+      "group": "hair",
+      "rect": [
+        130,
+        4,
+        764,
+        835
+      ],
+      "when": "always"
+    },
+    {
+      "file": "pins.png",
+      "group": "hair",
+      "rect": [
+        155,
+        193,
+        715,
+        230
+      ],
+      "when": "always"
+    },
+    {
+      "file": "earrings.png",
+      "group": "pendant",
+      "rect": [
+        211,
+        540,
+        602,
+        150
+      ],
+      "when": "always"
+    }
+  ]
+}
