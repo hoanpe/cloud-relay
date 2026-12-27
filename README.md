@@ -8,13 +8,14 @@ Render a VTuber avatar on Android and send the video to OBS on Windows over a lo
 
 ## Try it
 
-1. [Build the Android app and Windows receiver](docs/build.md). Use Android 11 or newer and a Windows x64 PC on the same trusted LAN.
-2. Open the avatar library and choose a bundled sample. Enable the front camera for tracking.
-3. Run **CloudRelay.exe** on Windows. Keep it running and open the [local dashboard](http://127.0.0.1:58641/).
-4. Enter the displayed address and one-time code on the phone. Compare both verification strings before approving the connection.
-5. In OBS add a Browser Source with `http://127.0.0.1:58641/obs`. Start at 1280 × 720 and 30 FPS. Match the Chroma Key filter to the background color in Studio.
+1. **Install Cloud Relay.** [Download the APK and Windows ZIP](https://github.com/hoanpe/cloud-relay/releases/tag/v0.1.0-alpha.1). Install the APK on an ARM64 phone running Android 11 or newer. Unzip the receiver on a Windows x64 PC with OBS Studio. Connect both devices to the same trusted network.
+2. **Start the receiver.** Run **CloudRelay.exe** and leave it running. If the dashboard doesn’t open automatically, visit [127.0.0.1:58641](http://127.0.0.1:58641/) on that PC.
+3. **Test tracking.** On your phone, open **Library**, pick a sample avatar and enable the front camera. Grant camera access, then blink or turn your head to check that the avatar follows you.
+4. **Pair the devices.** In **Connect** on the phone, enter the PC address and six-digit code shown on the dashboard. Approve on the PC only if the verification strings match. Keep the phone app open.
+5. **Show the avatar in OBS.** On the same PC, choose **Sources → + → Browser**. Leave **Local file** unchecked, paste `http://127.0.0.1:58641/obs` into **URL**, set the size to **1280 × 720** and click **OK**.
+6. **Remove the background.** Right-click the new source, choose **Filters → Effect Filters → + → Chroma Key** and select the background color used in **Studio** on your phone.
 
-Keep the pairing dashboard out of your stream. The [setup guide](docs/install.md) covers permissions, calibration and reconnecting.
+Keep the pairing dashboard out of your stream. For calibration or connection issues, see the [setup guide](docs/install.md).
 
 ## Bring your own avatar
 
