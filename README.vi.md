@@ -1,6 +1,6 @@
 # Cloud Relay
 
-[Tải bản thử nghiệm cho Android ARM64 và Windows x64](https://github.com/hoanpe/cloud-relay/releases/tag/v0.1.0-alpha.1). APK dùng chữ ký gỡ lỗi. Kiểm tra SHA-256 trước khi cài.
+[Tải bản thử nghiệm cho Android ARM64 và Windows x64](https://github.com/hoanpe/cloud-relay/releases/tag/v0.1.0-alpha.2). APK dùng chữ ký gỡ lỗi. Kiểm tra SHA-256 trước khi cài.
 
 [English](README.md) · [Hướng dẫn](docs/install.vi.md) · [Biên dịch](docs/build.md) · [Quyền riêng tư](docs/privacy.md)
 
@@ -10,7 +10,7 @@
 
 1. [Biên dịch ứng dụng và bộ nhận](docs/build.md). Dùng Android 11 trở lên và Windows x64 trên cùng mạng nội bộ tin cậy.
 2. Chọn một mẫu trong Thư viện và bật camera trước.
-3. Chạy **CloudRelay.exe** trên PC, mở [bảng điều khiển](http://127.0.0.1:58641/) và giữ bộ nhận hoạt động.
+3. Chạy **CloudRelay.exe** trên PC, mở [bảng điều khiển](http://127.0.0.1:58641/) và tìm biểu tượng đám mây ở khay hệ thống. Nhấp trái để mở lại bảng điều khiển, nhấp phải để thoát.
 4. Nhập địa chỉ và mã dùng một lần trên điện thoại. So sánh chuỗi xác minh trên hai máy trước khi chấp nhận.
 5. Thêm nguồn Trình duyệt trong OBS với địa chỉ `http://127.0.0.1:58641/obs`. Bắt đầu ở 1280 × 720, 30 FPS. Dùng Chroma Key để xóa màu nền đã chọn trong Studio.
 

@@ -13,7 +13,7 @@
 
 ## Start the video
 
-1. Unzip the Windows package. Run `CloudRelay.exe` and keep it open. The local [dashboard](http://127.0.0.1:58641/) opens in your browser. If Windows prompts, allow the app only on a trusted private network. Do not forward ports or expose it to the Internet.
+1. Unzip the Windows package. Run `CloudRelay.exe`. Click the cloud icon in the system tray to reopen the dashboard. Right-click it to quit. Check the overflow menu by the clock if the icon is hidden. The local [dashboard](http://127.0.0.1:58641/) opens in your browser. If Windows prompts, allow the app only on a trusted private network. Do not forward ports or expose it to the Internet.
 2. In Connect on the phone, enter the PC's displayed address and six-digit code. It expires in 120 seconds and is consumed on use. This version uses a number for pairing.
 3. Compare all five pairs of characters on the two displays and verify the device. Approve the corresponding pending request within 45 seconds. Decline if anything differs. Keep the dashboard and code out of stream captures.
 4. Open the PC preview or add the OBS source below. Only one consumer receives the video and OBS has priority. Keep the Android app visible for automatic retry after short interruptions. Pair again after restarting the PC receiver or when the session expires.

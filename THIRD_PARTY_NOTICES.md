@@ -39,6 +39,7 @@ The WebRTC file is the complete upstream vendor notice bundle for the selected p
 
 ## Windows and development
 
+- The Windows tray uses [energye/systray v1.0.3](https://github.com/energye/systray) under [Apache 2.0](licenses/systray.txt).
 - The receiver uses the Go 1.26.12 standard library and its vendored Go packages, including applicable x/crypto, x/net, x/sys and x/text components. Their license texts match [the Go license](licenses/go.txt). See also the [Go patent grant](licenses/go-patents.txt). The browser or OBS provides its own media engine.
 - The repository includes the Gradle 8.13 wrapper, [license](licenses/gradle-license.txt) and [distribution notice](licenses/gradle-notice.txt). Build tools are installed separately. The project does not redistribute the Android SDK, JDK, OBS, FFmpeg, Chrome, the npm installation, the development Go toolchain or a Unity or Live2D runtime.
 - Exact JavaScript development dependencies, versions, integrity hashes and package license identifiers are in [package-lock.json](package-lock.json). The Android offline FBX converter bundles parts of [Three.js 0.188.0](licenses/three-js.txt) and [fflate 0.8.4](licenses/fflate.txt), both MIT. Other JavaScript tools run during development only. Independent three-vrm validation is CPU-side and creates no PC avatar rendering path in the product.

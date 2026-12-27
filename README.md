@@ -1,6 +1,6 @@
 # Cloud Relay
 
-[Download the experimental Android ARM64 APK and Windows x64 receiver](https://github.com/hoanpe/cloud-relay/releases/tag/v0.1.0-alpha.1). The APK uses a debug signature. Verify the checksums before installing.
+[Download the experimental Android ARM64 APK and Windows x64 receiver](https://github.com/hoanpe/cloud-relay/releases/tag/v0.1.0-alpha.2). The APK uses a debug signature. Verify the checksums before installing.
 
 [Tiếng Việt](README.vi.md) · [Setup](docs/install.md) · [Build](docs/build.md) · [Privacy](docs/privacy.md)
 
@@ -8,8 +8,8 @@ Render a VTuber avatar on Android and send the video to OBS on Windows over a lo
 
 ## Try it
 
-1. **Install Cloud Relay.** [Download the APK and Windows ZIP](https://github.com/hoanpe/cloud-relay/releases/tag/v0.1.0-alpha.1). Install the APK on an ARM64 phone running Android 11 or newer. Unzip the receiver on a Windows x64 PC with OBS Studio. Connect both devices to the same trusted network.
-2. **Start the receiver.** Run **CloudRelay.exe** and leave it running. If the dashboard doesn’t open automatically, visit [127.0.0.1:58641](http://127.0.0.1:58641/) on that PC.
+1. **Install Cloud Relay.** [Download the APK and Windows ZIP](https://github.com/hoanpe/cloud-relay/releases/tag/v0.1.0-alpha.2). Install the APK on an ARM64 phone running Android 11 or newer. Unzip the receiver on a Windows x64 PC with OBS Studio. Connect both devices to the same trusted network.
+2. **Start the receiver.** Run **CloudRelay.exe**. It runs in the system tray without a console. Click the cloud icon to reopen the dashboard or right-click it to quit. If the dashboard doesn’t open automatically, visit [127.0.0.1:58641](http://127.0.0.1:58641/) on that PC.
 3. **Test tracking.** On your phone, open **Library**, pick a sample avatar and enable the front camera. Grant camera access, then blink or turn your head to check that the avatar follows you.
 4. **Pair the devices.** In **Connect** on the phone, enter the PC address and six-digit code shown on the dashboard. Approve on the PC only if the verification strings match. Keep the phone app open.
 5. **Show the avatar in OBS.** On the same PC, choose **Sources → + → Browser**. Leave **Local file** unchecked, paste `http://127.0.0.1:58641/obs` into **URL**, set the size to **1280 × 720** and click **OK**.

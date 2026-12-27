@@ -13,7 +13,7 @@
 
 ## Ghép với PC
 
-1. Giải nén gói Windows và mở `CloudRelay.exe`. Giữ cửa sổ này mở. Bảng điều khiển dùng [địa chỉ cục bộ](http://127.0.0.1:58641/). Nếu Windows hỏi về tường lửa, chỉ cho phép ứng dụng trên mạng riêng đáng tin cậy. Không mở cổng ra Internet.
+1. Giải nén gói Windows và mở `CloudRelay.exe`. Bộ nhận chạy trong khay hệ thống. Nhấn mũi tên cạnh đồng hồ nếu biểu tượng đám mây bị ẩn. Nhấp trái để mở bảng điều khiển hoặc nhấp phải để thoát. Bảng điều khiển dùng [địa chỉ cục bộ](http://127.0.0.1:58641/). Nếu Windows hỏi về tường lửa, chỉ cho phép ứng dụng trên mạng riêng đáng tin cậy. Không mở cổng ra Internet.
 2. Trong **Kết nối PC**, nhập IPv4 và mã sáu chữ số đang hiện trên PC. Mã dùng một lần trong 120 giây. Bản này dùng mã số. Không cần quét QR.
 3. So sánh đủ năm cặp ký tự trên hai màn hình và kiểm tra thiết bị. Chỉ xác nhận đúng yêu cầu trong 45 giây. Khi có khác biệt, từ chối, kiểm tra mạng và đổi mã. Giữ kín mã và địa chỉ khi chia sẻ màn hình.
 4. Có thể dùng cửa sổ xem thử trên PC trước khi thêm nguồn. Mỗi phiên có một người nhận. Nguồn OBS được ưu tiên. Sau khi mất kết nối tạm thời, giữ ứng dụng ở phía trước để thử nối lại. Sau khi ghép hết hạn hoặc khởi động lại bộ nhận, nhập mã mới.

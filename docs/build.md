@@ -33,14 +33,14 @@ Use a single authorized USB device or explicitly select a test device. Confirm a
 
 ## Windows receiver
 
-Use the Go 1.26.12 toolchain on Windows x64. The executable embeds its HTML, JavaScript, styles and icons. No npm step or additional Go module is required for it.
+Use the Go 1.26.12 toolchain on Windows x64. The executable embeds its HTML, JavaScript, styles and icons. Go downloads the pinned systray dependency on first build. Omit -H=windowsgui for a console build with diagnostic output.
 
 ```powershell
 New-Item -ItemType Directory -Force out | Out-Null
 Push-Location receiver
 go test ./...
 go vet ./...
-go build -trimpath -ldflags "-s -w" -o ..\out\CloudRelay.exe .
+go build -trimpath -ldflags "-s -w -H=windowsgui" -o ..\out\CloudRelay.exe .
 Pop-Location
 .\out\CloudRelay.exe
 ```

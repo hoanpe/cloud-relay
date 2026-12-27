@@ -94,6 +94,18 @@ func server(handler http.Handler) *http.Server {
 		WriteTimeout: 8 * time.Second, IdleTimeout: 20 * time.Second, MaxHeaderBytes: 8192,
 		ErrorLog: log.New(io.Discard, "", 0)}
 }
+
+var trayLoop func(func() error, chan struct{}) error
+var showError = func(err error) { fmt.Fprintln(os.Stderr, err) }
+
+func openDashboard() {
+	cmd := exec.Command("rundll32.exe", "url.dll,FileProtocolHandler", "http://"+uiHost+"/")
+	if err := cmd.Start(); err != nil {
+		showError(errors.New("Open http://" + uiHost + "/ in your browser."))
+		return
+	}
+	go cmd.Wait()
+}
 func run() error {
 	ip := flag.String("lan", "", "IPv4 address of the PC's private LAN adapter")
 	noBrowser := flag.Bool("no-browser", false, "do not open the local dashboard")
@@ -139,33 +151,37 @@ func run() error {
 	errs := make(chan error, 2)
 	go func() { errs <- server(hub.local()).Serve(ui) }()
 	go func() { errs <- server(hub.mobile()).Serve(phone) }()
-	fmt.Printf("Cloud Relay 0.1.0   |   Phone %s:%s\nDashboard   http://%s/\nOBS source  http://%s/obs\nCtrl+C to stop. Keep this window open.\n", *ip, phonePort, uiHost, uiHost)
+	fmt.Printf("Cloud Relay 0.1.0   |   Phone %s:%s\nDashboard   http://%s/\nOBS source  http://%s/obs\nQuit from the dashboard or notification area.\n", *ip, phonePort, uiHost, uiHost)
 	if len(ips) > 1 {
 		fmt.Println("Available LAN addresses:", strings.Join(ips, ", "), "(select with -lan)")
 	}
 	if !*noBrowser && runtime.GOOS == "windows" {
-		if err := exec.Command("rundll32.exe", "url.dll,FileProtocolHandler", "http://"+uiHost+"/").Start(); err != nil {
-			fmt.Println("Please open the dashboard URL above.")
-		}
+		openDashboard()
 	}
 	interrupt := make(chan os.Signal, 1)
 	signal.Notify(interrupt, os.Interrupt)
 	defer signal.Stop(interrupt)
-	select {
-	case err = <-errs:
-		return err
-	case <-interrupt:
-		return nil
-	case <-hub.quit:
-		return nil
+	wait := func() error {
+		select {
+		case err := <-errs:
+			return err
+		case <-interrupt:
+			return nil
+		case <-hub.quit:
+			return nil
+		}
 	}
+	if trayLoop != nil && !*loop {
+		return trayLoop(wait, hub.quit)
+	}
+	return wait()
 }
 func main() {
 	if err := run(); err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		if runtime.GOOS == "windows" {
-			fmt.Println("Press Enter to close.")
-			fmt.Scanln()
+		if len(os.Args) > 1 {
+			fmt.Fprintln(os.Stderr, err)
+		} else {
+			showError(err)
 		}
 		os.Exit(1)
 	}
