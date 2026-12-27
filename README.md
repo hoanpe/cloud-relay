@@ -13,7 +13,7 @@ Render a VTuber avatar on Android and send the video to OBS on Windows over a lo
 3. **Test tracking.** On your phone, open **Library**, pick a sample avatar and enable the front camera. Grant camera access, then blink or turn your head to check that the avatar follows you.
 4. **Pair the devices.** In **Connect** on the phone, enter the PC address and six-digit code shown on the dashboard. Approve on the PC only if the verification strings match. Keep the phone app open.
 5. **Show the avatar in OBS.** On the same PC, choose **Sources → + → Browser**. Leave **Local file** unchecked, paste `http://127.0.0.1:58641/obs` into **URL**, set the size to **1280 × 720** and click **OK**.
-6. **Remove the background.** Right-click the new source, choose **Filters → Effect Filters → + → Chroma Key** and select the background color used in **Studio** on your phone.
+6. **Remove the background.** In the OBS **Sources** panel, right-click the **Browser** source you added in step 5. Choose **Filters → Effect Filters → + → Chroma Key** and match the background color set in **Studio** on your phone.
 
 Keep the pairing dashboard out of your stream. For calibration or connection issues, see the [setup guide](docs/install.md).
 
